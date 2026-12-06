@@ -8,6 +8,16 @@
   },
   "repos": [
     {
+      "name": "ascii-portfolio",
+      "html_url": "https://github.com/Shado-Maple/ascii-portfolio",
+      "description": null,
+      "language": "JavaScript",
+      "default_branch": "main",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-12-06T08:51:31Z"
+    },
+    {
       "name": "chiptune-studio",
       "html_url": "https://github.com/Shado-Maple/chiptune-studio",
       "description": null,
@@ -26,16 +36,6 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "pushed_at": "2026-12-06T02:58:08Z"
-    },
-    {
-      "name": "ascii-portfolio",
-      "html_url": "https://github.com/Shado-Maple/ascii-portfolio",
-      "description": null,
-      "language": "JavaScript",
-      "default_branch": "main",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "pushed_at": "2026-12-06T02:16:01Z"
     }
   ],
   "commits": [
@@ -139,5 +139,5 @@
       "url": "https://github.com/Shado-Maple/Mariel-found-her-Mark/commit/c59f544930e4f48e6db56434e7b89c222ef24349"
     }
   ],
-  "fetchedAt": 1796547090685
+  "fetchedAt": 1796579547976
 }
