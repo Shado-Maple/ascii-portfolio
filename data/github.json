@@ -3,19 +3,19 @@
     "login": "Shado-Maple",
     "name": "Maple3",
     "bio": "i mostly excel on bieng random (trust) ",
-    "public_repos": 2,
+    "public_repos": 3,
     "followers": 0
   },
   "repos": [
     {
-      "name": "ascii-portfolio",
-      "html_url": "https://github.com/Shado-Maple/ascii-portfolio",
+      "name": "chiptune-studio",
+      "html_url": "https://github.com/Shado-Maple/chiptune-studio",
       "description": null,
       "language": "JavaScript",
       "default_branch": "main",
       "stargazers_count": 0,
       "forks_count": 0,
-      "pushed_at": "2026-12-06T02:15:52Z"
+      "pushed_at": "2026-12-06T03:42:28Z"
     },
     {
       "name": "Mariel-found-her-Mark",
@@ -25,10 +25,38 @@
       "default_branch": "main",
       "stargazers_count": 0,
       "forks_count": 0,
-      "pushed_at": "2026-12-06T02:12:10Z"
+      "pushed_at": "2026-12-06T02:58:08Z"
+    },
+    {
+      "name": "ascii-portfolio",
+      "html_url": "https://github.com/Shado-Maple/ascii-portfolio",
+      "description": null,
+      "language": "JavaScript",
+      "default_branch": "main",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-12-06T02:16:01Z"
     }
   ],
   "commits": [
+    {
+      "sha": "631fe40",
+      "id": "631fe40ac6a90d70d3ab0ea57c06c282aa1ab7aa",
+      "msg": "Add shado-chip, an ASCII chiptune studio",
+      "date": "2026-12-06T03:42:10Z",
+      "repo": "chiptune-studio",
+      "branch": "main",
+      "url": "https://github.com/Shado-Maple/chiptune-studio/commit/631fe40ac6a90d70d3ab0ea57c06c282aa1ab7aa"
+    },
+    {
+      "sha": "39edf05",
+      "id": "39edf05c7ed99cac65e4047d7993f3fd2a7224a7",
+      "msg": "Initial commit",
+      "date": "2026-12-06T03:39:20Z",
+      "repo": "chiptune-studio",
+      "branch": "main",
+      "url": "https://github.com/Shado-Maple/chiptune-studio/commit/39edf05c7ed99cac65e4047d7993f3fd2a7224a7"
+    },
     {
       "sha": "8f83d21",
       "id": "8f83d21c8c0ccd129bbbb94c64965e47d9338b72",
@@ -111,5 +139,5 @@
       "url": "https://github.com/Shado-Maple/Mariel-found-her-Mark/commit/c59f544930e4f48e6db56434e7b89c222ef24349"
     }
   ],
-  "fetchedAt": 1796523360530
+  "fetchedAt": 1796547090685
 }
