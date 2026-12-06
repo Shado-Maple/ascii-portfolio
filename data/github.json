@@ -11,11 +11,11 @@
       "name": "ascii-portfolio",
       "html_url": "https://github.com/Shado-Maple/ascii-portfolio",
       "description": null,
-      "language": null,
+      "language": "JavaScript",
       "default_branch": "main",
       "stargazers_count": 0,
       "forks_count": 0,
-      "pushed_at": "2026-12-06T00:28:49Z"
+      "pushed_at": "2026-12-06T01:09:26Z"
     },
     {
       "name": "Mariel-found-her-Mark",
@@ -25,10 +25,37 @@
       "default_branch": "main",
       "stargazers_count": 0,
       "forks_count": 0,
-      "pushed_at": "2026-12-06T00:27:56Z"
+      "pushed_at": "2026-12-06T00:45:06Z"
     }
   ],
   "commits": [
+    {
+      "sha": "c5edc95",
+      "id": "c5edc953d864b6633916d5583904c46f3b79509a",
+      "msg": "Merge pull request #1 from Shado-Maple/arena/dfe7ec7e-ascii-portfolio",
+      "date": "2026-12-06T01:09:26Z",
+      "repo": "ascii-portfolio",
+      "branch": "main",
+      "url": "https://github.com/Shado-Maple/ascii-portfolio/commit/c5edc953d864b6633916d5583904c46f3b79509a"
+    },
+    {
+      "sha": "3b6b082",
+      "id": "3b6b08291fb2546821fcdf19d742dab1eebba408",
+      "msg": "Add ASCII portfolio from Mariel-found-her-Mark ascii-portfolio/ (6821150)",
+      "date": "2026-12-06T01:09:16Z",
+      "repo": "ascii-portfolio",
+      "branch": "main",
+      "url": "https://github.com/Shado-Maple/ascii-portfolio/commit/3b6b08291fb2546821fcdf19d742dab1eebba408"
+    },
+    {
+      "sha": "41e6044",
+      "id": "41e60440e54a33b59bc2640e208f864db43d45b2",
+      "msg": "Initial commit",
+      "date": "2026-12-06T01:08:46Z",
+      "repo": "ascii-portfolio",
+      "branch": "main",
+      "url": "https://github.com/Shado-Maple/ascii-portfolio/commit/41e60440e54a33b59bc2640e208f864db43d45b2"
+    },
     {
       "sha": "782b5fa",
       "id": "782b5fab553f99676b96fd91921848cbb6003089",
@@ -48,5 +75,5 @@
       "url": "https://github.com/Shado-Maple/Mariel-found-her-Mark/commit/c59f544930e4f48e6db56434e7b89c222ef24349"
     }
   ],
-  "fetchedAt": 1796517671907
+  "fetchedAt": 1796519377796
 }
