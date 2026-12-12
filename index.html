@@ -1,139 +1,95 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f7f6f2" />
-  <meta name="description" content="Shado-Maple makes playful web things that feel alive." />
-  <meta property="og:title" content="Shado-Maple — playful things for the web" />
-  <meta property="og:description" content="A small collection of playful web experiments and things in progress." />
+  <meta name="theme-color" content="#faf9f6" />
+  <meta name="description" content="Adrian's portfolio of selected web projects." />
+  <meta property="og:title" content="Adrian — Portfolio" />
+  <meta property="og:description" content="Selected web projects and a little about Adrian." />
   <meta property="og:type" content="website" />
-  <title>Shado-Maple — playful things for the web</title>
+  <title>Adrian — Portfolio</title>
   <link rel="icon" href="data:," />
-  <link rel="preload" href="./fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="site-shell">
     <header class="topbar">
-      <a class="brand" href="#top" aria-label="Shado-Maple, back to top">
-        <span class="brand-mark" aria-hidden="true">s<span>.</span></span>
-        <span>Shado-Maple</span>
+      <a class="brand" href="#top" aria-label="Adrian, back to top">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>Adrian</span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#work">Work</a>
         <a href="#about">About</a>
-        <a href="#playground">Playground</a>
       </nav>
-      <div class="top-actions">
-        <button id="theme-btn" class="theme-btn" type="button" aria-label="Switch to dark theme">
-          <span class="theme-icon" aria-hidden="true">◐</span>
-          <span>Theme: <span id="theme-name">light</span></span>
-        </button>
-        <a class="header-link" href="https://github.com/Shado-Maple" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-      </div>
     </header>
 
     <main id="main">
-      <section id="top" class="hero section-wrap">
+      <section id="top" class="hero section-wrap" aria-labelledby="page-title">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> A little corner of the internet</p>
-          <h1>I make playful<br class="desktop-break" /> things for the <span id="typed" class="typed-word">web</span><span class="hero-period">.</span></h1>
-          <p class="hero-intro">Curious projects, small experiments, and interfaces with a bit of personality. Built by Shado-Maple.</p>
+          <p class="eyebrow">Portfolio <span aria-hidden="true">·</span> Adrian</p>
+          <h1 id="page-title">Adrian<span class="title-period">.</span></h1>
+          <p class="hero-intro">Selected web projects and a little about me.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
-            <a class="button button-quiet" href="#about">A little about me <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="#work">View work <span aria-hidden="true">↓</span></a>
+            <a class="button button-quiet" href="#about">About me <span aria-hidden="true">↘</span></a>
           </div>
-          <p class="hero-note"><span class="note-symbol" aria-hidden="true">✳</span> Made with curiosity, code, and the occasional ASCII cat.</p>
-        </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="art-orbit art-orbit-one"></div>
-          <div class="art-orbit art-orbit-two"></div>
-          <div class="art-sticker"><span class="sticker-kicker">CURRENTLY</span><strong>making<br />things</strong><span class="sticker-spark">✳</span></div>
-          <pre id="hero-ascii" class="ascii-signature"></pre>
-          <span class="art-caption">a tiny digital garden</span>
         </div>
       </section>
 
-      <section class="activity-strip section-wrap" aria-label="GitHub activity">
-        <p class="activity-status"><span id="git-dot" class="git-dot ok" aria-hidden="true"></span><span id="git-status-text">A few things are growing on GitHub</span></p>
-        <p class="activity-updated">Live bits from GitHub <span class="activity-sep" aria-hidden="true">·</span> <span id="last-sync">checking for updates</span></p>
-      </section>
-
-      <section id="work" class="content-section section-wrap reveal">
+      <section id="work" class="content-section section-wrap reveal" aria-labelledby="work-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">A few things I’ve made</p>
-            <h2>Selected work<span class="heading-period">.</span></h2>
+            <p class="eyebrow">Projects</p>
+            <h2 id="work-title">Work<span class="title-period">.</span></h2>
           </div>
-          <a class="text-link" href="https://github.com/Shado-Maple" target="_blank" rel="noopener noreferrer">Browse all repos <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://github.com/Shado-Maple" target="_blank" rel="noopener noreferrer">All projects on GitHub <span aria-hidden="true">↗</span></a>
         </div>
         <div id="project-list" class="project-grid" aria-live="polite" aria-busy="true">
-          <article class="project-card project-card-featured skeleton-card"><p>Finding the good stuff…</p></article>
-        </div>
-        <div class="repo-stats" aria-label="GitHub profile totals">
-          <span><strong id="stat-repos">—</strong> public repos</span>
-          <span><strong id="stat-stars">—</strong> stars</span>
-          <span><strong id="stat-followers">—</strong> people following</span>
-          <span><strong id="stat-commits">—</strong> commits this month</span>
+          <article class="project-card skeleton-card"><p>Loading projects…</p></article>
         </div>
       </section>
 
-      <section id="about" class="about-section section-wrap reveal">
-        <div class="about-main">
-          <p class="eyebrow">A bit about me</p>
-          <h2>Mostly curious.<br /><span>Occasionally random.</span></h2>
-          <p class="about-lead">Hi, I’m Shado-Maple. I like making small, playful things for the web—especially the kind that make you stop for a second and smile.</p>
-          <p class="about-copy">I’m drawn to creative coding, little browser experiments, and interfaces that feel personal. This site itself is one of those experiments: some of the details are live from GitHub, and a little ASCII still sneaks in around the edges.</p>
+      <section id="about" class="about-section section-wrap reveal" aria-labelledby="about-title">
+        <div class="about-profile">
+          <figure class="profile-photo">
+            <img src="./assets/adrian-pfp.jpg" alt="Adrian's profile picture" width="736" height="736" />
+          </figure>
+          <div class="track-card">
+            <p class="track-label">Currently listening</p>
+            <p class="track-title">Clairo — How (demo)</p>
+            <iframe
+              src="https://www.youtube.com/embed/zGrC5v8xtoE?autoplay=1&amp;playsinline=1&amp;rel=0"
+              title="Clairo — How (demo), official audio"
+              loading="eager"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen></iframe>
+            <a class="player-link" href="https://open.spotify.com/track/6a0hPng5TKnof8jnjjCRRk" target="_blank" rel="noopener noreferrer">Open full track on Spotify <span aria-hidden="true">↗</span></a>
+            <p class="player-note">Autoplay is requested; your browser may require a tap before sound plays.</p>
+          </div>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">About</p>
+          <h2 id="about-title">Hi, I’m Adrian.</h2>
+          <p>I work on web projects and use this page to share a few of them.</p>
           <div class="about-links">
-            <a class="button button-primary" href="mailto:iyanfortin301@gmail.com">Say hello <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://github.com/Shado-Maple" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="mailto:iyanfortin301@gmail.com">Contact <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/Shado-Maple" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <aside class="activity-card" aria-label="Recent GitHub activity">
-          <div class="activity-card-head"><span class="live-indicator" aria-hidden="true"></span><span>Little live snapshot</span></div>
-          <p class="activity-card-copy">A glimpse at the things being tinkered with lately.</p>
-          <pre id="git-panel" class="git-panel" aria-live="polite">Loading the latest bits…</pre>
-          <div class="contrib-wrap">
-            <div class="mini-label">A little activity over time</div>
-            <pre id="contrib-graph" class="contrib-graph" aria-label="Commit activity over the last sixteen weeks">░░░░░░░░░░░░░░░░</pre>
-          </div>
-        </aside>
-      </section>
-
-      <section class="skills-section section-wrap reveal" aria-labelledby="skills-heading">
-        <div class="skills-heading">
-          <p class="eyebrow">A few tools in the box</p>
-          <h2 id="skills-heading">Things I tinker with<span class="heading-period">.</span></h2>
-        </div>
-        <div class="skills-card"><p id="lang-panel" class="skills-list">Loading a few things from GitHub…</p></div>
-      </section>
-
-      <section id="playground" class="playground-section section-wrap reveal">
-        <div class="playground-intro">
-          <div><p class="eyebrow">A little extra</p><h2>Curious? Have a play.</h2></div>
-          <p>The terminal and self-modifying ASCII bit are still here, just tucked away so the work can take centre stage.</p>
-        </div>
-        <details id="terminal" class="terminal-details">
-          <summary><span>Open the tiny terminal playground</span><span class="summary-hint">Try <code>help</code>, <code>projects</code>, or <code>morph</code></span></summary>
-          <div class="terminal-body">
-            <div class="terminal-toolbar"><span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>shado’s little command corner</span><button id="morph-btn" class="terminal-button" type="button">Remix the ASCII word</button></div>
-            <div id="term-output" class="term-output" aria-live="polite" aria-relevant="additions"></div>
-            <form id="term-form" class="term-input">
-              <label for="term-cmd">shado@web:~$</label>
-              <input id="term-cmd" autocomplete="off" spellcheck="false" placeholder="Type a command…" />
-              <button class="terminal-submit" type="submit">Run</button>
-            </form>
-          </div>
-        </details>
       </section>
     </main>
 
     <footer class="footer section-wrap">
-      <a class="footer-brand" href="#top">Shado-Maple<span>.</span></a>
-      <p>Thanks for stopping by. <span aria-hidden="true">✳</span></p>
-      <div class="footer-links"><a href="https://github.com/Shado-Maple" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:iyanfortin301@gmail.com">Email ↗</a></div>
+      <a class="footer-brand" href="#top">Adrian<span>.</span></a>
+      <p>Thanks for visiting.</p>
+      <div class="footer-links">
+        <a href="https://github.com/Shado-Maple" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="mailto:iyanfortin301@gmail.com">Email ↗</a>
+      </div>
     </footer>
   </div>
   <script src="./app.js"></script>
