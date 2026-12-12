@@ -6,14 +6,31 @@
   /* ───────────── config ───────────── */
   const USER = 'Shado-Maple';
   const PROXY_URL = './api/github';        // cached server-side proxy (Vercel function)
+  const host = window.location.hostname;
+  const useProxy = Boolean(host) && !['localhost', '127.0.0.1'].includes(host) && !host.endsWith('.manus.computer');
   const SNAPSHOT_URL = './data/github.json'; // last data committed to the repo
   const SYNC_MS = 5 * 60 * 1000;   // github sync
-  const MUTATE_MS = 30 * 1000;     // self-modification tick
+  const MUTATE_MS = 45 * 1000;     // restrained self-modification tick
   const CACHE_KEY = 'ascii-portfolio:gh:v2:' + USER;
   const THEME_KEY = 'ascii-portfolio:theme';
-  const THEMES = ['matrix', 'amber', 'cyan'];
-  const THEME_COLOR = { matrix: '#00ff88', amber: '#ffb000', cyan: '#00e5ff' };
+  const THEMES = ['light', 'dark'];
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SELF_REPO = 'ascii-portfolio';
+  const PROJECT_COPY = {
+    'chiptune-studio': {
+      description: 'A tiny music studio in your browser. Sketch chiptune melodies, layer sounds, and share what you make.',
+      demo: 'https://chiptune-studio-phi.vercel.app'
+    },
+    'ascii-portfolio': {
+      description: 'A playful portfolio with live GitHub details and a small self-changing ASCII playground.',
+      demo: 'https://ascii-portfolio-alpha.vercel.app'
+    },
+    'mariel-found-her-mark': {
+      description: 'A creative project in progress, currently taking shape with React and TypeScript.',
+      demo: 'https://mariel-found-her-mark.vercel.app'
+    }
+  };
+  const PROJECT_ORDER = ['chiptune-studio', 'ascii-portfolio', 'mariel-found-her-mark'];
 
   const $ = (s) => document.querySelector(s);
   const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
@@ -147,13 +164,13 @@
     hero.rows = b.rows;
     hero.cols = b.cols;
     hero.tgt = b.tgt;
-    hero.cur = b.tgt.map((row) => row.map(() => (opts.instant ? BLOCK : pick(GLITCH))));
+    hero.cur = reduceMotion ? b.tgt.map((row) => row.slice()) : b.tgt.map((row) => row.map(() => (opts.instant ? BLOCK : pick(GLITCH))));
     fitHero();
     renderHero();
   }
 
   function glitchBurst(n) {
-    if (!hero.rows) return;
+    if (reduceMotion || !hero.rows) return;
     for (let i = 0; i < n; i++) {
       hero.cur[rand(0, hero.rows - 1)][rand(0, hero.cols - 1)] = pick(GLITCH);
     }
@@ -197,57 +214,27 @@
   heroEl.addEventListener('mouseleave', () => { mouseCell = null; });
   window.addEventListener('resize', fitHero);
 
-  /* ───────────── themes ───────────── */
-  let userPickedTheme = false;
-  function setTheme(name, byUser) {
+  /* ───────────── light / dark themes ───────────── */
+  function setTheme(name) {
     if (!THEMES.includes(name)) return false;
     document.documentElement.dataset.theme = name;
-    $('#theme-name').textContent = name;
+    const themeName = $('#theme-name');
+    const themeButton = $('#theme-btn');
+    if (themeName) themeName.textContent = name;
+    if (themeButton) {
+      const next = name === 'light' ? 'dark' : 'light';
+      themeButton.setAttribute('aria-label', 'Current theme: ' + name + '. Switch to ' + next + ' theme');
+      themeButton.setAttribute('aria-pressed', name === 'dark' ? 'true' : 'false');
+    }
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = name === 'dark' ? '#121311' : '#f7f6f2';
     try { localStorage.setItem(THEME_KEY, name); } catch (e) {}
-    if (byUser) userPickedTheme = true;
     return true;
   }
-  function nextTheme(byUser) {
-    const cur = document.documentElement.dataset.theme || 'matrix';
-    const name = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
-    setTheme(name, byUser);
-    return name;
-  }
   $('#theme-btn').addEventListener('click', () => {
-    const n = nextTheme(true);
-    selfMod('theme → ' + n + ' (manual)');
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
   });
-
-  /* ───────────── background ascii rain ───────────── */
-  const cv = $('#ascii-rain');
-  const ctx = cv.getContext('2d');
-  const rain = { cols: [], cw: 9 };
-  const RAIN_CHARS = '01{}[]<>/\\|=+-*#$%&@git';
-  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function initRain() {
-    cv.width = window.innerWidth;
-    cv.height = window.innerHeight;
-    ctx.font = '14px "JetBrains Mono", monospace';
-    rain.cw = ctx.measureText('0').width || 9;
-    const n = Math.ceil(cv.width / rain.cw);
-    rain.cols = Array.from({ length: n }, () => ({
-      y: rand(-cv.height, 0), speed: rand(2, 9)
-    }));
-  }
-  function drawRain() {
-    ctx.fillStyle = 'rgba(0,0,0,0.14)';
-    ctx.fillRect(0, 0, cv.width, cv.height);
-    ctx.fillStyle = THEME_COLOR[document.documentElement.dataset.theme] || '#00ff88';
-    rain.cols.forEach((col, i) => {
-      col.y += col.speed;
-      if (col.y - 300 > cv.height) { col.y = rand(-500, 0); col.speed = rand(2, 9); }
-      for (let k = 0; k < 3; k++) {
-        const y = col.y - k * 14;
-        if (y > -14 && y < cv.height) ctx.fillText(pick(RAIN_CHARS), i * rain.cw, y);
-      }
-    });
-  }
 
   /* ───────────── github data ───────────── */
   // state.source: 'live' (proxy or api), 'snapshot' (data/github.json), 'cache' (localStorage)
@@ -369,9 +356,9 @@
 
   function countUp(el, to) {
     const t0 = performance.now();
-    const dur = 700;
+    const dur = reduceMotion ? 0 : 700;
     (function f(t) {
-      const p = Math.min(1, (t - t0) / dur);
+      const p = dur === 0 ? 1 : Math.min(1, (t - t0) / dur);
       el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
       if (p < 1) requestAnimationFrame(f);
     })(t0);
@@ -408,8 +395,13 @@
 
     $('#git-panel').textContent = gitStatusText();
     $('#contrib-graph').textContent = contribGraph();
-    $('#lang-panel').textContent = languagesText();
-    $('#about-bio').textContent = bio();
+    const languageCounts = {};
+    repos.forEach((repo) => { if (repo.language) languageCounts[repo.language] = (languageCounts[repo.language] || 0) + 1; });
+    const languageEl = $('#lang-panel');
+    const languageNames = Object.keys(languageCounts).sort((a, b) => languageCounts[b] - languageCounts[a]).slice(0, 10);
+    languageEl.innerHTML = languageNames.length
+      ? languageNames.map((lang) => '<span class="skill-chip">' + esc(lang) + '</span>').join('')
+      : '<span>More experiments coming soon.</span>';
 
     const cs = commits();
     const last = cs[0];
@@ -428,21 +420,33 @@
 
     const list = $('#project-list');
     if (!repos.length) {
-      list.textContent = 'no public repos found';
+      list.innerHTML = '<p class="project-empty">No public projects showed up just now. <a href="https://github.com/' + USER + '" target="_blank" rel="noopener noreferrer">Browse GitHub instead ↗</a></p>';
     } else {
-      list.innerHTML = repos.slice().sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
-        .slice(0, 6).map((r) => {
-          const here = r.name.toLowerCase() === SELF_REPO;
-          return '<div class="project">' +
-            '<h3><a href="' + esc(r.html_url) + '" target="_blank" rel="noreferrer">' + esc(r.name) + '</a>' +
-            (here ? ' <span class="badge">you are here</span>' : '') + '</h3>' +
-            '<p>' + esc(r.description || 'no description — mysterious project') + '</p>' +
-            '<div class="meta"><span>lang: ' + esc(r.language || 'n/a') + '</span>' +
-            '<span>* ' + (r.stargazers_count || 0) + '</span>' +
-            '<span>forks: ' + (r.forks_count || 0) + '</span>' +
-            '<span>pushed ' + ago(r.pushed_at) + '</span></div></div>';
-        }).join('');
+      const ordered = repos.slice().sort((a, b) => {
+        const ai = PROJECT_ORDER.indexOf(String(a.name).toLowerCase());
+        const bi = PROJECT_ORDER.indexOf(String(b.name).toLowerCase());
+        return (ai < 0 ? 100 : ai) - (bi < 0 ? 100 : bi) || new Date(b.pushed_at) - new Date(a.pushed_at);
+      }).slice(0, 6);
+      list.innerHTML = ordered.map((r, i) => {
+        const key = String(r.name).toLowerCase();
+        const copy = PROJECT_COPY[key] || {};
+        const description = r.description || copy.description || 'A small project currently growing from code and curiosity.';
+        const demo = String(copy.demo || r.homepage || '').trim();
+        const safeDemo = /^https?:\/\//i.test(demo) ? demo : '';
+        const repoUrl = /^https?:\/\//i.test(String(r.html_url || '')) ? r.html_url : 'https://github.com/' + USER;
+        const here = key === SELF_REPO;
+        return '<article class="project-card' + (i === 0 ? ' project-card-featured' : '') + '">' +
+          '<div class="project-card-top"><span class="project-index">0' + (i + 1) + ' / ' + pad(ordered.length, 2).trim() + '</span>' +
+          '<span class="project-badge">' + (i === 0 ? 'A favourite' : here ? 'This site' : 'On GitHub') + '</span></div>' +
+          '<div><h3><a href="' + esc(repoUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(r.name) + '</a></h3>' +
+          '<p class="project-description">' + esc(description) + '</p></div>' +
+          '<div class="project-footer"><div class="project-meta"><span class="project-language">' + esc(r.language || 'Web project') + '</span>' +
+          '<span>' + (r.stargazers_count || 0) + ' stars</span><span>Updated ' + esc(ago(r.pushed_at)) + '</span></div>' +
+          (safeDemo ? '<a class="project-visit" href="' + esc(safeDemo) + '" target="_blank" rel="noopener noreferrer">Visit project <span aria-hidden="true">↗</span></a>' : '<a class="project-visit" href="' + esc(repoUrl) + '" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>') +
+          '</div></article>';
+      }).join('');
     }
+    list.setAttribute('aria-busy', 'false');
     $('#last-sync').textContent = syncLabel();
   }
 
@@ -456,7 +460,9 @@
     syncing = true;
     try {
       let next = null;
-      try { next = await fromProxy(); } catch (e) { next = null; }
+      if (useProxy) {
+        try { next = await fromProxy(); } catch (e) { next = null; }
+      }
       if (!next) next = await fromApi();
       const prevTop = state && state.commits ? commits()[0] : null;
       const prevLast = prevTop ? prevTop.id : null;
@@ -528,11 +534,11 @@
   }
 
   const FILES = {
-    'about.txt': () => USER + ' — ' + bio() + '\nlikes: terminals, ascii art, self-modifying interfaces',
+    'about.txt': () => USER + ' — ' + bio() + '\nlikes: playful web things, music, and small experiments',
     'skills.txt': languagesText,
     'git.log': () => commits().slice(0, 12).map((c) =>
       c.sha + ' ' + pad(ago(c.date), 9) + c.repo + ' — ' + c.msg).join('\n') || '(no commits found)',
-    'README.md': 'ascii-portfolio\n  a self-modifying ascii portfolio that shows live git status.\n  source: https://github.com/' + USER + '/' + SELF_REPO
+    'README.md': 'ascii-portfolio\n  a playful portfolio for web experiments, with live GitHub details.\n  source: https://github.com/' + USER + '/' + SELF_REPO
   };
 
   const COMMANDS = {
@@ -545,12 +551,12 @@
       '  skills            languages used across my repos (live)',
       '  contrib           ascii contribution graph',
       '  ls | cat <file>   browse files (about.txt, skills.txt, git.log, README.md)',
-      '  theme [name]      matrix | amber | cyan',
+      '  theme [name]      light | dark',
       '  morph [word]      rewrite the hero ascii art',
       '  sync              re-fetch github right now',
       '  banner            print the hero art here',
       '  open <n>          open project #n in a new tab',
-      '  date | pwd | echo | history | clear | sudo | exit'
+      '  date | pwd | echo | history | clear | about'
     ].join('\n'),
     whoami: () => {
       const u = (state && state.user) || {};
@@ -584,8 +590,8 @@
     echo: (args) => args.join(' '),
     history: () => history.map((h, i) => pad(i + 1, 4) + '  ' + h).join('\n'),
     theme: (args) => {
-      if (!args[0]) return 'theme → ' + (document.documentElement.dataset.theme || 'matrix') + ' (usage: theme matrix|amber|cyan)';
-      return setTheme(args[0], true) ? 'theme → ' + args[0] : 'unknown theme: ' + args[0];
+      if (!args[0]) return 'theme → ' + (document.documentElement.dataset.theme || 'light') + ' (usage: theme light|dark)';
+      return setTheme(args[0]) ? 'theme → ' + args[0] : 'unknown theme: ' + args[0] + ' (choose light or dark)';
     },
     morph: (args) => {
       const w = (args[0] || pick(['SHADO', 'MAPLE', 'HELLO', 'ASCII', 'GIT', 'CODE'])).toUpperCase().slice(0, 8);
@@ -605,7 +611,7 @@
     clear: () => { out.innerHTML = ''; return null; },
     sudo: () => 'shado is not in the sudoers file. This incident will be reported. (just kidding)',
     exit: () => 'there is no escape from the terminal :)',
-    matrix: () => { document.body.classList.toggle('rain-off'); return 'ascii rain toggled'; }
+    about: () => bio()
   };
 
   function run(raw) {
@@ -643,84 +649,85 @@
     if (e.key === '/' && document.activeElement !== input) { e.preventDefault(); input.focus(); }
   });
 
-  /* ───────────── self-modification loop ───────────── */
-  const WORDS = ['SHADO', 'MAPLE', 'HELLO', 'ASCII', 'GIT', 'CODE', 'SYNC', 'PUSH!', 'CLEAN'];
-  const MOODS = ['focused', 'caffeinated', 'shipping', 'debugging', 'in the zone', 'ascii-brained'];
-  const TAGLINES = [
-    'i build playful web things that feel alive',
-    'this page modifies itself from my git activity',
-    'ascii > gradients',
-    'every push to github rewrites this page',
-    'type "help" in the terminal below ↓'
-  ];
+  /* ───────────── small, accessible motion ───────────── */
+  const WORDS = ['SHADO', 'MAPLE', 'HELLO', 'ASCII', 'PLAY'];
+  const TAGLINES = ['web', 'internet', 'browser'];
   let tagIdx = 0;
 
   function typeTagline() {
     const el = $('#typed');
-    const text = TAGLINES[tagIdx % TAGLINES.length];
-    let i = 0;
+    if (!el) return;
     clearInterval(typeTagline.iv);
+    clearTimeout(typeTagline.timeout);
+    const text = TAGLINES[tagIdx % TAGLINES.length];
+    if (reduceMotion) { el.textContent = TAGLINES[0]; return; }
+    if (tagIdx === 0 && el.textContent === TAGLINES[0]) {
+      typeTagline.timeout = setTimeout(() => { tagIdx++; typeTagline(); }, 3000);
+      return;
+    }
+    let i = 0;
+    el.textContent = '';
     typeTagline.iv = setInterval(() => {
       el.textContent = text.slice(0, ++i);
       if (i >= text.length) {
         clearInterval(typeTagline.iv);
-        setTimeout(() => { tagIdx++; typeTagline(); }, 3800);
+        typeTagline.timeout = setTimeout(() => { tagIdx++; typeTagline(); }, 3000);
       }
-    }, 36);
+    }, 80);
   }
 
   function mutate() {
+    if (reduceMotion || Date.now() < heroHoldUntil) return;
     const roll = Math.random();
-    if (Date.now() < heroHoldUntil) { glitchBurst(20); return; }
-    if (roll < 0.4) {
-      const w = pick(WORDS.filter((x) => x !== hero.word));
-      setWord(w);
-      selfMod('hero art → "' + w + '"');
-    } else if (roll < 0.6) {
-      glitchBurst(45);
-      selfMod('glitched 45 glyphs in the hero art');
-    } else if (roll < 0.75) {
+    if (roll < 0.75) {
+      const word = pick(WORDS.filter((item) => item !== hero.word));
+      setWord(word);
+      selfMod('a little ASCII detail changed to "' + word + '"');
+    } else {
       tagIdx++;
       typeTagline();
-      selfMod('rewrote the tagline');
-    } else if (roll < 0.9) {
-      const m = pick(MOODS);
-      $('#mood-text').textContent = m;
-      selfMod('mood → ' + m);
-    } else if (!userPickedTheme) {
-      selfMod('theme → ' + nextTheme(false) + ' (auto)');
     }
+  }
+
+  function revealSections() {
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    const sections = document.querySelectorAll('.reveal');
+    if (!sections.length) return;
+    document.body.classList.add('has-reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    sections.forEach((section) => observer.observe(section));
   }
 
   /* ───────────── boot ───────────── */
   try {
     const saved = localStorage.getItem(THEME_KEY);
-    if (saved && THEMES.includes(saved)) { setTheme(saved, false); userPickedTheme = true; }
-    else setTheme('matrix', false);
-  } catch (e) { setTheme('matrix', false); }
+    setTheme(saved && THEMES.includes(saved) ? saved : 'light');
+  } catch (e) { setTheme('light'); }
 
   setWord('SHADO', { instant: true });
-  setTimeout(() => setWord('MAPLE'), 4000);
+  if (!reduceMotion) setTimeout(() => setWord('MAPLE'), 4500);
   typeTagline();
-
-  initRain();
-  window.addEventListener('resize', initRain);
-  if (!reduceMotion) setInterval(drawRain, 60);
-  setInterval(stepHero, 70);
-  setInterval(() => { $('#clock').textContent = nowStr(); }, 1000);
-  $('#clock').textContent = nowStr();
-  setInterval(mutate, MUTATE_MS);
+  revealSections();
+  if (!reduceMotion) setInterval(stepHero, 120);
+  setInterval(() => { if (!reduceMotion) mutate(); }, MUTATE_MS);
   setInterval(() => sync(false), SYNC_MS);
   setInterval(() => { if (state) $('#last-sync').textContent = syncLabel(); }, 15000);
 
   $('#morph-btn').addEventListener('click', () => {
-    const w = pick(WORDS.filter((x) => x !== hero.word));
-    setWord(w);
-    selfMod('hero art → "' + w + '" (manual)');
+    const word = pick(WORDS.filter((item) => item !== hero.word));
+    setWord(word);
+    selfMod('ASCII signature remixed to "' + word + '"');
   });
 
-  print('<pre>' + esc('ascii-portfolio v1.1.0 — type "help" to begin\nself-modification engine: ON · github sync: every 5 min') + '</pre>');
-  print('<span class="muted">tip: hover the ascii art — it reacts. press "/" to focus the prompt.</span>');
+  print('<pre>' + esc('a tiny playground — type "help" to see what is here\nGitHub details update quietly in the background') + '</pre>');
+  print('<span class="muted">Try: <span class="cmd">projects</span>, <span class="cmd">theme dark</span>, or <span class="cmd">morph</span>.</span>');
 
   (async function boot() {
     const cached = readCache();

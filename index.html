@@ -1,144 +1,141 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Shado-Maple // ASCII Portfolio — Self-Modifying Git Terminal</title>
-<meta name="description" content="An ASCII portfolio that modifies itself and shows live Git status. Built by Shado-Maple." />
-<link rel="preload" href="./fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="./style.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f6f2" />
+  <meta name="description" content="Shado-Maple makes playful web things that feel alive." />
+  <meta property="og:title" content="Shado-Maple — playful things for the web" />
+  <meta property="og:description" content="A small collection of playful web experiments and things in progress." />
+  <meta property="og:type" content="website" />
+  <title>Shado-Maple — playful things for the web</title>
+  <link rel="icon" href="data:," />
+  <link rel="preload" href="./fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-<canvas id="ascii-rain"></canvas>
-<div class="scanlines"></div>
-
-<div class="wrap">
-  <!-- TOP BAR -->
-  <header class="topbar">
-    <div class="brand">
-      <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-      <span class="title">shado-maple@ascii-portfolio: ~/</span>
-    </div>
-    <div class="top-actions">
-      <button id="theme-btn" class="btn">THEME: <span id="theme-name">matrix</span></button>
-      <a class="btn" href="https://github.com/Shado-Maple" target="_blank" rel="noreferrer">GITHUB ↗</a>
-    </div>
-  </header>
-
-  <!-- HERO -->
-  <section class="hero panel">
-    <div class="hero-left">
-      <pre id="hero-ascii" aria-label="ASCII art"></pre>
-      <p class="tagline"><span class="prompt">➜</span> <span id="typed"></span><span class="cursor"></span></p>
-      <div class="hero-btns">
-        <a href="#terminal" class="btn primary">▶ ENTER TERMINAL</a>
-        <a href="#projects" class="btn">VIEW PROJECTS</a>
-        <button id="morph-btn" class="btn">~ MORPH ASCII</button>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Shado-Maple, back to top">
+        <span class="brand-mark" aria-hidden="true">s<span>.</span></span>
+        <span>Shado-Maple</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#playground">Playground</a>
+      </nav>
+      <div class="top-actions">
+        <button id="theme-btn" class="theme-btn" type="button" aria-label="Switch to dark theme">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+          <span>Theme: <span id="theme-name">light</span></span>
+        </button>
+        <a class="header-link" href="https://github.com/Shado-Maple" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="status-line">
-        <span id="git-dot" class="git-dot ok"></span>
-        <span id="git-status-text">git status: clean — synced with origin/main</span>
-        <span class="sep">|</span>
-        <span id="clock">--:--:--</span>
-        <span class="sep">|</span>
-        <span id="mood">mood: <b id="mood-text">focused</b></span>
-      </div>
-      <div class="selfmod">▸ self-mod: <span id="selfmod-last">boot — engine online</span></div>
-    </div>
-    <div class="hero-right">
-      <div class="mini-panel">
-        <div class="mini-head">┌─[ git status ]─[ live ]─┐</div>
-        <pre id="git-panel">fetching github api...
-⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏</pre>
-        <div class="mini-foot">└─ syncs every 5 min ─┘</div>
-      </div>
-      <div class="mini-panel small">
-        <div class="mini-head">contributions (ascii)</div>
-        <pre id="contrib-graph">░░░░░░░░░░░░░░░░░░░░
-░░░░░░░░░░░░░░░░░░░░
-░░░░░░░░░░░░░░░░░░░░
-░░░░░░░░░░░░░░░░░░░░
-░░░░░░░░░░░░░░░░░░░░</pre>
-        <div class="legend">less ░░ ▒▒ ▓▓ ██ more</div>
-      </div>
-    </div>
-  </section>
+    </header>
 
-  <!-- STATS -->
-  <section class="stats">
-    <div class="stat"><div class="num" id="stat-repos">—</div><div class="lbl">repos</div></div>
-    <div class="stat"><div class="num" id="stat-stars">—</div><div class="lbl">stars earned</div></div>
-    <div class="stat"><div class="num" id="stat-followers">—</div><div class="lbl">followers</div></div>
-    <div class="stat"><div class="num" id="stat-commits">—</div><div class="lbl">commits (30d)</div></div>
-  </section>
-
-  <!-- TERMINAL -->
-  <section id="terminal" class="panel">
-    <div class="panel-head">
-      <span>┌─[ interactive terminal — try: help, whoami, projects, skills, git, clear ]─┐</span>
-      <span class="head-right">bash — 80×24</span>
-    </div>
-    <div id="term-output" class="term-output"></div>
-    <form id="term-form" class="term-input">
-      <span class="prompt">shado@ascii:~$</span>
-      <input id="term-cmd" autocomplete="off" spellcheck="false" placeholder="type a command..." />
-    </form>
-  </section>
-
-  <!-- PROJECTS + SKILLS -->
-  <section class="grid2">
-    <div id="projects" class="panel">
-      <div class="panel-head">┌─[ ~/projects — live from github ]─┐</div>
-      <div id="project-list" class="project-list">loading projects...</div>
-    </div>
-    <div class="panel">
-      <div class="panel-head">┌─[ languages — live from github ]─┐</div>
-      <pre id="lang-panel" class="skills">loading languages...</pre>
-      <div class="panel-head" style="margin-top:1rem">┌─[ how this page works ]─┐</div>
-      <pre class="currently">
-hero art   5x5 ascii font, rewritten every 30s
-git panel  live from the github api (5 min sync)
-new push   hero art rewrites itself to the commit
-hover      the ascii art reacts to your cursor
-      </pre>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="panel">
-    <div class="panel-head">┌─[ whoami ]─┐</div>
-    <div class="about">
-      <div>
-        <!-- ASCII portrait: avatar.js fills this in -->
-        <div id="avatar"></div>
-        <pre class="about-ascii">
-   /\_/\
-  ( o.o )  &lt; hi, i'm Shado-Maple!
-   &gt; ^ &lt;   I build playful web things
-            that feel alive.
-      </pre>
-      </div>
-      <div>
-        <p><span class="prompt">bio:</span> <span id="about-bio">loading from github...</span></p>
-        <p>I like terminals, ASCII art, and interfaces that <b>modify themselves</b> — this site is proof.</p>
-        <p>Everything you see here updates live from my GitHub: commits, repos, and status. No fake numbers. If I push code, this page changes.</p>
-        <div class="hero-btns">
-          <a class="btn" href="https://github.com/Shado-Maple/Mariel-found-her-Mark" target="_blank" rel="noreferrer">Mariel-found-her-Mark ↗</a>
-          <a class="btn" href="https://github.com/Shado-Maple" target="_blank" rel="noreferrer">All repos ↗</a>
-          <a class="btn" href="https://www.facebook.com/share/1AS6TrpayB/" target="_blank" rel="noreferrer">Facebook ↗</a>
-          <a class="btn" href="mailto:iyanfortin301@gmail.com">Email</a>
+    <main id="main">
+      <section id="top" class="hero section-wrap">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> A little corner of the internet</p>
+          <h1>I make playful<br class="desktop-break" /> things for the <span id="typed" class="typed-word">web</span><span class="hero-period">.</span></h1>
+          <p class="hero-intro">Curious projects, small experiments, and interfaces with a bit of personality. Built by Shado-Maple.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+            <a class="button button-quiet" href="#about">A little about me <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="hero-note"><span class="note-symbol" aria-hidden="true">✳</span> Made with curiosity, code, and the occasional ASCII cat.</p>
         </div>
-      </div>
-    </div>
-  </section>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit art-orbit-one"></div>
+          <div class="art-orbit art-orbit-two"></div>
+          <div class="art-sticker"><span class="sticker-kicker">CURRENTLY</span><strong>making<br />things</strong><span class="sticker-spark">✳</span></div>
+          <pre id="hero-ascii" class="ascii-signature"></pre>
+          <span class="art-caption">a tiny digital garden</span>
+        </div>
+      </section>
 
-  <footer class="footer">
-    <span>© 2026 Shado-Maple — built with ascii + javascript</span>
-    <span>this page modifies itself every 30s · <span id="last-sync">never synced</span></span>
-  </footer>
-</div>
+      <section class="activity-strip section-wrap" aria-label="GitHub activity">
+        <p class="activity-status"><span id="git-dot" class="git-dot ok" aria-hidden="true"></span><span id="git-status-text">A few things are growing on GitHub</span></p>
+        <p class="activity-updated">Live bits from GitHub <span class="activity-sep" aria-hidden="true">·</span> <span id="last-sync">checking for updates</span></p>
+      </section>
 
-<script src="./avatar.js"></script>
-<script src="./app.js"></script>
+      <section id="work" class="content-section section-wrap reveal">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A few things I’ve made</p>
+            <h2>Selected work<span class="heading-period">.</span></h2>
+          </div>
+          <a class="text-link" href="https://github.com/Shado-Maple" target="_blank" rel="noopener noreferrer">Browse all repos <span aria-hidden="true">↗</span></a>
+        </div>
+        <div id="project-list" class="project-grid" aria-live="polite" aria-busy="true">
+          <article class="project-card project-card-featured skeleton-card"><p>Finding the good stuff…</p></article>
+        </div>
+        <div class="repo-stats" aria-label="GitHub profile totals">
+          <span><strong id="stat-repos">—</strong> public repos</span>
+          <span><strong id="stat-stars">—</strong> stars</span>
+          <span><strong id="stat-followers">—</strong> people following</span>
+          <span><strong id="stat-commits">—</strong> commits this month</span>
+        </div>
+      </section>
+
+      <section id="about" class="about-section section-wrap reveal">
+        <div class="about-main">
+          <p class="eyebrow">A bit about me</p>
+          <h2>Mostly curious.<br /><span>Occasionally random.</span></h2>
+          <p class="about-lead">Hi, I’m Shado-Maple. I like making small, playful things for the web—especially the kind that make you stop for a second and smile.</p>
+          <p class="about-copy">I’m drawn to creative coding, little browser experiments, and interfaces that feel personal. This site itself is one of those experiments: some of the details are live from GitHub, and a little ASCII still sneaks in around the edges.</p>
+          <div class="about-links">
+            <a class="button button-primary" href="mailto:iyanfortin301@gmail.com">Say hello <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/Shado-Maple" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <aside class="activity-card" aria-label="Recent GitHub activity">
+          <div class="activity-card-head"><span class="live-indicator" aria-hidden="true"></span><span>Little live snapshot</span></div>
+          <p class="activity-card-copy">A glimpse at the things being tinkered with lately.</p>
+          <pre id="git-panel" class="git-panel" aria-live="polite">Loading the latest bits…</pre>
+          <div class="contrib-wrap">
+            <div class="mini-label">A little activity over time</div>
+            <pre id="contrib-graph" class="contrib-graph" aria-label="Commit activity over the last sixteen weeks">░░░░░░░░░░░░░░░░</pre>
+          </div>
+        </aside>
+      </section>
+
+      <section class="skills-section section-wrap reveal" aria-labelledby="skills-heading">
+        <div class="skills-heading">
+          <p class="eyebrow">A few tools in the box</p>
+          <h2 id="skills-heading">Things I tinker with<span class="heading-period">.</span></h2>
+        </div>
+        <div class="skills-card"><p id="lang-panel" class="skills-list">Loading a few things from GitHub…</p></div>
+      </section>
+
+      <section id="playground" class="playground-section section-wrap reveal">
+        <div class="playground-intro">
+          <div><p class="eyebrow">A little extra</p><h2>Curious? Have a play.</h2></div>
+          <p>The terminal and self-modifying ASCII bit are still here, just tucked away so the work can take centre stage.</p>
+        </div>
+        <details id="terminal" class="terminal-details">
+          <summary><span>Open the tiny terminal playground</span><span class="summary-hint">Try <code>help</code>, <code>projects</code>, or <code>morph</code></span></summary>
+          <div class="terminal-body">
+            <div class="terminal-toolbar"><span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>shado’s little command corner</span><button id="morph-btn" class="terminal-button" type="button">Remix the ASCII word</button></div>
+            <div id="term-output" class="term-output" aria-live="polite" aria-relevant="additions"></div>
+            <form id="term-form" class="term-input">
+              <label for="term-cmd">shado@web:~$</label>
+              <input id="term-cmd" autocomplete="off" spellcheck="false" placeholder="Type a command…" />
+              <button class="terminal-submit" type="submit">Run</button>
+            </form>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer section-wrap">
+      <a class="footer-brand" href="#top">Shado-Maple<span>.</span></a>
+      <p>Thanks for stopping by. <span aria-hidden="true">✳</span></p>
+      <div class="footer-links"><a href="https://github.com/Shado-Maple" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:iyanfortin301@gmail.com">Email ↗</a></div>
+    </footer>
+  </div>
+  <script src="./app.js"></script>
 </body>
 </html>

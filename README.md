@@ -1,59 +1,66 @@
 # ascii-portfolio
 
-An **ASCII portfolio that modifies itself** and shows **live git status**.
+A playful, portfolio-first home for Shado-Maple’s web experiments, with live GitHub details and a small ASCII playground tucked out of the way. Built with plain HTML, CSS, and JavaScript—no build step or dependencies.
 
-Built by [Shado-Maple](https://github.com/Shado-Maple) — plain HTML + CSS + JavaScript, no build step, no dependencies.
+## What’s here
 
-## What's inside
+- A responsive portfolio layout with selected project cards, profile stats, and recent GitHub activity.
+- A restrained ASCII signature that changes occasionally, plus an optional command playground; neither is required to browse the site.
+- Light and dark themes, with the visitor’s choice remembered in `localStorage`.
+- Keyboard-friendly navigation, visible focus styles, semantic sections, and support for `prefers-reduced-motion`.
+- A dependency-free implementation designed to work at phone and desktop widths.
 
-- **Self-modifying ASCII engine** — the hero art is a 5×5 block font rendered live in the DOM. It glitches, scrambles and re-writes itself; hover the art and it reacts to your cursor. The blocks are drawn with CSS, not font glyphs, so the art stays solid on every device.
-- **Git-driven mutations** — when a new commit shows up on GitHub, the hero art rewrites itself using the first word of the commit message.
-- **Live git status panel** — branch, last commit, recent commits, repos active in the last 7 days, commits in the last 30 days.
-- **ASCII contribution graph** — 16 weeks of commits rendered with `░ ▒ ▓ █`.
-- **Interactive terminal** — `help`, `whoami`, `projects`, `git`, `log`, `skills`, `contrib`, `ls`, `cat`, `theme`, `morph`, `sync`, `open`, `clear` and more. Command history with ↑/↓. Press `/` anywhere to focus the prompt.
-- **Three themes** — `matrix`, `amber`, `cyan` (saved in `localStorage`).
+## GitHub data and fallbacks
 
-## How the git data reaches the page
+The page loads public profile, repository, and commit data through these sources:
 
-Visitors often get rate-limited by GitHub's API (60 requests/hour per IP, shared by everyone on the same mobile carrier). So the page tries these sources in order:
+1. **`/api/github`** — a server-side Vercel function cached at the CDN, when running on the deployed site.
+2. **GitHub’s public API** — used directly by the browser if the proxy is unavailable.
+3. **`data/github.json`** — a checked-in snapshot if GitHub is rate-limited or unreachable.
+4. **Browser cache** — the last successful response saved in `localStorage`.
 
-1. **`/api/github`** — a Vercel function that fetches GitHub server-side and is cached on Vercel's CDN for 15 minutes, so all visitors share a few requests.
-2. **GitHub's API from the browser** — the same module (`lib/github-data.mjs`) runs client-side as a fallback.
-3. **`data/github.json`** — a snapshot committed to this repo, so the page still shows real data when everything else is rate-limited.
-4. **`localStorage`** — the last successful response from this browser.
-
-The snapshot is refreshed by [`.github/workflows/refresh-snapshot.yml`](.github/workflows/refresh-snapshot.yml): it runs on every push and every 30 minutes, and commits **only when the data actually changed** (new commits or repos). Each of those commits triggers a Vercel deploy, so the deployed snapshot stays current.
-
-The commit list comes from the default branch of your three most recently pushed repos (up to 100 commits each).
+A scheduled GitHub Actions workflow refreshes the snapshot. Locally, the Vercel function is not available, so the page tries GitHub’s API and then the snapshot.
+The workflow in [`.github/workflows/refresh-snapshot.yml`](.github/workflows/refresh-snapshot.yml) runs on pushes and every 30 minutes. It commits only when the snapshot changes. The commit list uses the default branches of the three most recently pushed repositories, up to 100 commits per repository.
 
 ## Run locally
 
+From the repository root:
+
 ```bash
-cd ascii-portfolio
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-Locally there is no `/api/github` function, so the page uses the browser's direct GitHub calls.
+Serving over HTTP is recommended so the snapshot and local assets load consistently. No package installation is needed.
+
+## Optional terminal playground
+
+Open **Playground** and expand the disclosure to use commands such as `help`, `projects`, `git`, `log`, `skills`, `contrib`, `theme dark`, and `morph`. The terminal is optional; all portfolio and GitHub information is available without it.
 
 ## Customise
 
 | What | Where |
 | --- | --- |
 | GitHub username | `USER` in `lib/github-data.mjs` and `app.js` |
-| Repo shown as "you are here" | `SELF_REPO` in `app.js` |
-| Words the hero cycles through | `WORDS` in `app.js` |
-| Taglines | `TAGLINES` in `app.js` |
-| About text | `index.html` → `whoami` section |
-| Languages panel | `languagesText()` in `app.js` (replace it with hand-picked skills if you prefer) |
-| Colours | CSS variables in `:root` in `style.css` |
+| Project descriptions/order and known demos | `PROJECT_COPY` and `PROJECT_ORDER` in `app.js` |
+| Repo used for the “This site” label | `SELF_REPO` in `app.js` |
+| Rotating ASCII words and taglines | `WORDS` and `TAGLINES` in `app.js` |
+| About text and page copy | `index.html` |
+| Colours, spacing, responsive layout | CSS variables and media queries in `style.css` |
 
-## Deploy
+## Deploy to Vercel
 
-Static site with one serverless function — deploys as-is on Vercel (framework: Other, no build command).
+The static site and existing `/api/github` function work with Vercel’s **Other** framework preset and no build command. An optional `GITHUB_TOKEN` environment variable raises the function’s GitHub API rate limit. Keep the token in Vercel’s secret environment-variable settings.
 
-Optional: add a `GITHUB_TOKEN` environment variable in Vercel to raise the function's GitHub rate limit from 60 to 5000 requests/hour.
+## Design references
+
+These sources informed the direction and implementation choices; this project does not copy another portfolio wholesale:
+
+- [Brittany Chiang’s open-source portfolio](https://github.com/bchiang7/v4) — clear portfolio hierarchy and restrained presentation.
+- [GitHits responsive portfolio CSS example](https://github.com/l-muroni/l-muroni/blob/709e28faa227b5912d935224cd3d6466c548e2a0/portfolio/styles.css) — a reference for responsive CSS patterns; the linked source is MIT-licensed.
+- [MDN: `prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion) — guidance for honoring reduced-motion preferences.
+- [GitHub portfolio website topic](https://github.com/topics/portfolio-website) — a broad set of public portfolio examples.
 
 ## Credits
 
-- [JetBrains Mono](https://www.jetbrains.com/lp/mono/) (self-hosted in `fonts/`, MIT licence).
+- [JetBrains Mono](https://www.jetbrains.com/lp/mono/) (self-hosted in `fonts/`, SIL Open Font License).
