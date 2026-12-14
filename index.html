@@ -8,16 +8,21 @@
   <meta property="og:title" content="Adrian — Portfolio" />
   <meta property="og:description" content="Selected web projects and a little about Adrian." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ascii-portfolio-alpha.vercel.app/" />
+  <meta property="og:image" content="https://ascii-portfolio-alpha.vercel.app/assets/adrian-pfp.jpg" />
+  <meta name="twitter:card" content="summary" />
   <title>Adrian — Portfolio</title>
-  <link rel="icon" href="data:," />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="preconnect" href="https://open.spotify.com" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <div class="site-shell">
     <header class="topbar">
       <a class="brand" href="#top" aria-label="Adrian, back to top">
-        <img class="brand-avatar" src="./assets/adrian-pfp.jpg" alt="" width="34" height="34" />
+        <img class="brand-avatar" src="./assets/adrian-pfp-256.webp" alt="" width="34" height="34" />
         <span>Adrian</span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
@@ -28,35 +33,50 @@
 
     <main id="main">
       <section id="top" class="hero section-wrap" aria-labelledby="page-title">
+        <div class="hero-glow" aria-hidden="true"><span></span><span></span><span></span></div>
         <div class="hero-copy">
           <p class="eyebrow">Portfolio <span aria-hidden="true">·</span> Adrian</p>
           <h1 id="page-title">Adrian<span class="title-period">.</span></h1>
-          <p class="hero-intro">Selected web projects and a little about me.</p>
+          <p class="hero-intro">Selected projects and a little about me.<br />I make <span class="word-cycle" data-words="web projects|music tools|browser experiments">web projects</span></p>
           <div class="hero-actions">
             <a class="button button-primary" href="#work">View work <span aria-hidden="true">↓</span></a>
             <a class="button button-quiet" href="#about">About me <span aria-hidden="true">↘</span></a>
           </div>
         </div>
-        <aside class="hero-track" aria-label="Adrian’s portrait and Clairo music">
+        <aside class="hero-track" aria-label="Clairo music">
           <div class="hero-artwork" aria-hidden="true">
-            <img class="hero-portrait" src="./assets/adrian-pfp.jpg" alt="" width="112" height="112" />
-            <div class="vinyl-disc"><span></span></div>
+            <img class="hero-portrait" src="./assets/adrian-pfp-256.webp" alt="" width="112" height="112" />
+            <div class="turntable">
+              <div class="vinyl-disc"><span></span></div>
+              <div class="tonearm"></div>
+              <div class="note-field"></div>
+            </div>
           </div>
           <div class="track-card">
-            <p class="track-title">Clairo — How (demo)</p>
-            <iframe
-              src="https://open.spotify.com/embed/track/6a0hPng5TKnof8jnjjCRRk?theme=0&amp;autoplay=1"
-              title="Spotify player for Clairo — How (demo)"
-              width="100%"
-              height="152"
-              loading="eager"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <p class="track-title">Clairo — How (demo) <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></p>
+            <!-- app.js swaps this for Spotify's embed controller so the vinyl spins only while music plays. -->
+            <div id="spotify-player" class="spotify-player" data-spotify-uri="spotify:track:6a0hPng5TKnof8jnjjCRRk">
+              <iframe
+                src="https://open.spotify.com/embed/track/6a0hPng5TKnof8jnjjCRRk?theme=0"
+                title="Spotify player for Clairo — How (demo)"
+                width="100%"
+                height="152"
+                loading="lazy"
+                allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
             <a class="player-link" href="https://www.youtube.com/watch?v=zGrC5v8xtoE" target="_blank" rel="noopener noreferrer">Open the official audio on YouTube <span aria-hidden="true">↗</span></a>
-            <p class="player-note">Autoplay may be blocked by your browser. Use the Spotify player’s play/pause controls, or open the official audio on YouTube.</p>
+            <p class="player-note">Press play to spin the record. Spotify may play only a preview; YouTube has the full track.</p>
           </div>
         </aside>
       </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Web projects</span><span>✦</span><span>Music tools</span><span>✦</span><span>Browser experiments</span><span>✦</span><span>Open source</span><span>✦</span>
+          <span>Web projects</span><span>✦</span><span>Music tools</span><span>✦</span><span>Browser experiments</span><span>✦</span><span>Open source</span><span>✦</span>
+        </div>
+      </div>
 
       <section id="work" class="content-section section-wrap reveal" aria-labelledby="work-title">
         <div class="section-heading">
@@ -94,5 +114,7 @@
     </footer>
   </div>
   <script src="./app.js"></script>
+  <script src="./player.js"></script>
+  <script src="./animations.js"></script>
 </body>
 </html>
