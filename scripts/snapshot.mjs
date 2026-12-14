@@ -15,4 +15,4 @@ const out = path.join(root, 'data', 'github.json');
 const state = await fetchState();
 await mkdir(path.dirname(out), { recursive: true });
 await writeFile(out, JSON.stringify(state, null, 2) + '\n');
-console.log('snapshot written: ' + state.repos.length + ' repos, ' + state.commits.length + ' commits');
+console.log('snapshot written: ' + state.repos.length + ' repos');

@@ -6,7 +6,7 @@
   const SELF_REPO = 'ascii-portfolio';
   const PROXY_URL = './api/github';
   const SNAPSHOT_URL = './data/github.json';
-  const CACHE_KEY = 'ascii-portfolio:gh:v2:' + USER;
+  const CACHE_KEY = 'ascii-portfolio:gh:v3:' + USER;
   const REFRESH_MS = 5 * 60 * 1000;
   const host = window.location.hostname;
   const useProxy = Boolean(host) && !['localhost', '127.0.0.1'].includes(host) && !host.endsWith('.manus.computer');
@@ -55,7 +55,7 @@
   }
 
   function isState(value) {
-    return Boolean(value && value.user && Array.isArray(value.repos) && Array.isArray(value.commits));
+    return Boolean(value && value.user && Array.isArray(value.repos));
   }
 
   async function fromProxy() {

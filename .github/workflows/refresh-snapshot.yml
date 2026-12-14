@@ -35,8 +35,10 @@ jobs:
       - name: Commit when the data changed
         run: |
           set -euo pipefail
-          # Ignore the capture timestamp: only real changes (new pushes, new repos) are committed.
-          if [ "$(jq -S 'del(.fetchedAt)' data/github.json)" = "$(git show HEAD:data/github.json | jq -S 'del(.fetchedAt)')" ]; then
+          # Ignore the capture timestamp and this repo's own pushed_at. Otherwise every
+          # snapshot commit bumps pushed_at, which triggers another snapshot commit.
+          normalize='del(.fetchedAt) | (.repos[]? | select(.name == "ascii-portfolio") | .pushed_at) |= null'
+          if [ "$(jq -S "$normalize" data/github.json)" = "$(git show HEAD:data/github.json | jq -S "$normalize")" ]; then
             git checkout -- data/github.json
             echo "snapshot unchanged"
             exit 0
