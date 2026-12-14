@@ -6,7 +6,7 @@ A responsive portfolio for Adrian with selected web projects, an About section, 
 
 - Work and About navigation with a light, restrained visual design.
 - Project cards populated from Adrian’s public GitHub repositories.
-- Avatar image and Clairo’s official “How (demo)” YouTube player in About; autoplay is requested, with Spotify as a full-track fallback.
+- The supplied avatar in the header and About section, plus Clairo’s Spotify player beside the hero name and official YouTube audio as a fallback.
 - Subtle entrance and hover transitions, with `prefers-reduced-motion` support.
 - Keyboard-friendly navigation, visible focus styles, and responsive phone/desktop layouts.
 
@@ -40,12 +40,12 @@ Serving over HTTP is recommended so the snapshot and local assets load consisten
 | Project descriptions, display order, and demo links | `PROJECT_COPY` and `PROJECT_ORDER` in `app.js` |
 | Page title and copy | `index.html` |
 | Profile image | `assets/adrian-pfp.jpg` |
-| Music embed | YouTube video ID and player URL in `index.html` |
+| Music player and fallback | Spotify track embed and official YouTube link in `index.html` |
 | Colours, spacing, responsive layout, and motion | CSS variables and rules in `style.css` |
 
 ## Music source
 
-The About section embeds the [“How (demo)” Clairo - Topic audio](https://www.youtube.com/watch?v=zGrC5v8xtoE) and requests autoplay. The Spotify [“How - demo” track](https://open.spotify.com/track/6a0hPng5TKnof8jnjjCRRk) is linked as a full-track fallback. The site does not host or redistribute the audio. Browsers and platforms may block audible autoplay; visitors can press play if needed.
+The hero embeds Spotify’s [“How - demo” player by Clairo](https://open.spotify.com/track/6a0hPng5TKnof8jnjjCRRk); the [official YouTube audio](https://www.youtube.com/watch?v=zGrC5v8xtoE) is linked as a fallback. Playback is controlled by the embedded player; the page does not claim that the song is currently playing. The site does not host or redistribute the audio.
 
 ## Deploy to Vercel
 
