@@ -15,7 +15,7 @@
       "default_branch": "main",
       "stargazers_count": 0,
       "forks_count": 0,
-      "pushed_at": "2026-12-13T15:02:22Z"
+      "pushed_at": "2026-12-14T10:29:17Z"
     },
     {
       "name": "chiptune-studio",
@@ -39,6 +39,15 @@
     }
   ],
   "commits": [
+    {
+      "sha": "0ccf545",
+      "id": "0ccf545b761d7fd14d4aeafc741f28d41cd3519e",
+      "msg": "Move portfolio avatar and player into hero",
+      "date": "2026-12-14T10:29:05Z",
+      "repo": "ascii-portfolio",
+      "branch": "main",
+      "url": "https://github.com/Shado-Maple/ascii-portfolio/commit/0ccf545b761d7fd14d4aeafc741f28d41cd3519e"
+    },
     {
       "sha": "90b29a4",
       "id": "90b29a474b673a3db84d2888fdc6416f1f89ce84",
@@ -157,5 +166,5 @@
       "url": "https://github.com/Shado-Maple/Mariel-found-her-Mark/commit/c59f544930e4f48e6db56434e7b89c222ef24349"
     }
   ],
-  "fetchedAt": 1797226827408
+  "fetchedAt": 1797244167002
 }
