@@ -10,27 +10,27 @@
     {
       "name": "ascii-portfolio",
       "html_url": "https://github.com/Shado-Maple/ascii-portfolio",
-      "description": null,
-      "language": "JavaScript",
+      "description": "Animated personal portfolio with live GitHub project cards and a Clairo turntable player.",
+      "language": "CSS",
       "default_branch": "main",
       "stargazers_count": 0,
       "forks_count": 0,
-      "pushed_at": "2026-12-14T11:06:58Z"
+      "pushed_at": "2026-12-14T23:03:53Z"
     },
     {
       "name": "chiptune-studio",
       "html_url": "https://github.com/Shado-Maple/chiptune-studio",
-      "description": null,
+      "description": "shado-chip: an ASCII chiptune studio in the browser. Compose on a grid, share by link, export WAV.",
       "language": "JavaScript",
       "default_branch": "main",
       "stargazers_count": 0,
       "forks_count": 0,
-      "pushed_at": "2026-12-06T03:42:28Z"
+      "pushed_at": "2026-12-14T21:27:43Z"
     },
     {
       "name": "Mariel-found-her-Mark",
       "html_url": "https://github.com/Shado-Maple/Mariel-found-her-Mark",
-      "description": null,
+      "description": "A creative React + TypeScript project in progress.",
       "language": "TypeScript",
       "default_branch": "main",
       "stargazers_count": 0,
@@ -38,5 +38,5 @@
       "pushed_at": "2026-12-06T02:58:08Z"
     }
   ],
-  "fetchedAt": 1797283083376
+  "fetchedAt": 1797289442218
 }
