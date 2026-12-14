@@ -20,7 +20,7 @@
       demo: 'https://chiptune-studio-phi.vercel.app'
     },
     'ascii-portfolio': {
-      description: 'A personal portfolio with selected projects and live GitHub details.',
+      description: 'A personal portfolio with selected work and a vinyl-inspired music player.',
       demo: 'https://ascii-portfolio-alpha.vercel.app'
     },
     'mariel-found-her-mark': {
@@ -104,7 +104,7 @@
     list.innerHTML = repos.map((repo, index) => {
       const key = String(repo.name || '').toLowerCase();
       const copy = PROJECT_COPY[key] || {};
-      const description = repo.description || copy.description || 'A project by Adrian.';
+      const description = key === SELF_REPO ? (copy.description || repo.description || 'A project by Adrian.') : (repo.description || copy.description || 'A project by Adrian.');
       const repoUrl = safeHttpUrl(repo.html_url, 'https://github.com/' + USER);
       const demo = safeHttpUrl(copy.demo || repo.homepage || '', '');
       const projectLink = demo || repoUrl;

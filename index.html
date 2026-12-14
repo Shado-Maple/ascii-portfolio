@@ -13,7 +13,6 @@
   <meta name="twitter:card" content="summary" />
   <title>Adrian — Portfolio</title>
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
-  <link rel="preconnect" href="https://open.spotify.com" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -43,30 +42,34 @@
             <a class="button button-quiet" href="#about">About me <span aria-hidden="true">↘</span></a>
           </div>
         </div>
-        <aside class="hero-track" aria-label="Clairo music">
-          <div class="hero-artwork" aria-hidden="true">
+        <aside class="hero-track" aria-label="Music player">
+          <div class="hero-artwork">
             <img class="hero-portrait" src="./assets/adrian-pfp-256.webp" alt="" width="112" height="112" />
             <div class="turntable">
-              <div class="vinyl-disc"><span></span></div>
-              <div class="tonearm"></div>
-              <div class="note-field"></div>
+              <button id="record-button" class="record-toggle" type="button" aria-label="Play Bunny girl" aria-pressed="false">
+                <span class="vinyl-disc"><span></span></span>
+              </button>
+              <div class="tonearm" aria-hidden="true"></div>
             </div>
           </div>
           <div class="track-card">
-            <p class="track-title">Clairo — How (demo) <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></p>
-            <!-- app.js swaps this for Spotify's embed controller so the vinyl spins only while music plays. -->
-            <div id="spotify-player" class="spotify-player" data-spotify-uri="spotify:track:6a0hPng5TKnof8jnjjCRRk">
-              <iframe
-                src="https://open.spotify.com/embed/track/6a0hPng5TKnof8jnjjCRRk?theme=0"
-                title="Spotify player for Clairo — How (demo)"
-                width="100%"
-                height="152"
-                loading="lazy"
-                allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <div class="track-heading">
+              <div>
+                <p class="track-kicker">Now spinning</p>
+                <p class="track-title">Bunny girl &lt;3</p>
+              </div>
+              <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             </div>
-            <a class="player-link" href="https://www.youtube.com/watch?v=zGrC5v8xtoE" target="_blank" rel="noopener noreferrer">Open the official audio on YouTube <span aria-hidden="true">↗</span></a>
-            <p class="player-note">Press play to spin the record. Spotify may play only a preview; YouTube has the full track.</p>
+            <p id="player-status" class="player-status" role="status" aria-live="polite">Loading audio…</p>
+            <div class="player-time" aria-label="Elapsed and total time">
+              <span id="current-time" class="time-stamp">0:00</span>
+              <span aria-hidden="true">/</span>
+              <span id="total-time" class="time-stamp">0:30</span>
+            </div>
+            <audio id="track-audio" class="player-audio" preload="auto" aria-label="Bunny girl audio" aria-hidden="true">
+              <source src="./assets/bunny-girl.mp3" type="audio/mpeg" />
+              Your browser does not support audio playback.
+            </audio>
           </div>
         </aside>
       </section>

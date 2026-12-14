@@ -1,6 +1,5 @@
-/* Decorative motion: hero letters, typing words, scroll progress, card tilt,
-   magnetic buttons, card reveals, and music notes while the player is playing.
-   Everything is skipped when the visitor prefers reduced motion. */
+/* Decorative motion: hero lettering, typing words, scroll progress, card tilt,
+   magnetic buttons, and card reveals. Reduced-motion preferences are honored. */
 (function () {
   'use strict';
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -108,23 +107,4 @@
     });
   }
 
-  // Floating music notes while the Spotify player is playing (player.js fires player:state).
-  var field = document.querySelector('.note-field');
-  var noteTimer = null;
-  var glyphs = ['♪', '♫', '♩', '♬'];
-  function spawnNote() {
-    if (!field || document.hidden) return;
-    var note = document.createElement('span');
-    note.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
-    note.style.setProperty('--dx', (Math.random() * 90 - 30).toFixed(0) + 'px');
-    note.style.setProperty('--rot', (Math.random() * 50 - 25).toFixed(0) + 'deg');
-    note.style.left = (35 + Math.random() * 40) + '%';
-    field.appendChild(note);
-    note.addEventListener('animationend', function () { note.remove(); });
-  }
-  document.addEventListener('player:state', function (e) {
-    var playing = e.detail && e.detail.playing;
-    if (playing && !noteTimer) { spawnNote(); noteTimer = setInterval(spawnNote, 650); }
-    if (!playing && noteTimer) { clearInterval(noteTimer); noteTimer = null; }
-  });
 })();
