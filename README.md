@@ -6,7 +6,7 @@ A responsive portfolio for Adrian with selected web projects, an About section, 
 
 - Work and About navigation with a light, restrained visual design.
 - Project cards populated from Adrian’s public GitHub repositories.
-- The supplied avatar in the header and About section, plus Clairo’s Spotify player beside the hero name and official YouTube audio as a fallback.
+- The supplied avatar in the header and hero, plus Clairo’s Spotify player and official YouTube audio as a fallback.
 - Subtle entrance and hover transitions, with `prefers-reduced-motion` support.
 - Keyboard-friendly navigation, visible focus styles, and responsive phone/desktop layouts.
 
@@ -45,7 +45,7 @@ Serving over HTTP is recommended so the snapshot and local assets load consisten
 
 ## Music source
 
-The hero embeds Spotify’s [“How - demo” player by Clairo](https://open.spotify.com/track/6a0hPng5TKnof8jnjjCRRk); the [official YouTube audio](https://www.youtube.com/watch?v=zGrC5v8xtoE) is linked as a fallback. Playback is controlled by the embedded player; the page does not claim that the song is currently playing. The site does not host or redistribute the audio.
+The hero embeds Spotify’s [“How - demo” player by Clairo](https://open.spotify.com/track/6a0hPng5TKnof8jnjjCRRk) and requests autoplay. Browser or platform policy may block autoplay; when that happens, use the Spotify player’s play/pause controls or open the [official YouTube audio](https://www.youtube.com/watch?v=zGrC5v8xtoE). The site does not host or redistribute the audio.
 
 ## Deploy to Vercel
 
