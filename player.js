@@ -15,7 +15,11 @@
     }, function (controller) {
       controller.addListener('playback_update', function (event) {
         var data = event && event.data;
-        disc.classList.toggle('is-playing', Boolean(data && !data.isPaused && !data.isBuffering));
+        var playing = Boolean(data && !data.isPaused && !data.isBuffering);
+        disc.classList.toggle('is-playing', playing);
+        var track = document.querySelector('.hero-track');
+        if (track) track.classList.toggle('is-playing', playing);
+        document.dispatchEvent(new CustomEvent('player:state', { detail: { playing: playing } }));
       });
     });
   };

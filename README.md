@@ -7,7 +7,7 @@ A responsive portfolio for Adrian with selected web projects, an About section, 
 - Work and About navigation with a light, restrained visual design.
 - Project cards populated from Adrian’s public GitHub repositories.
 - The supplied avatar in the header and hero, plus Clairo’s Spotify player and official YouTube audio as a fallback. The hero vinyl spins only while the Spotify player is playing (`player.js`).
-- Subtle entrance and hover transitions, with `prefers-reduced-motion` support.
+- Animations in `animations.js`: letter-by-letter hero title, typing word cycle, drifting hero glow, scroll progress bar, scrolling marquee, staggered project-card reveals with 3D tilt and spotlight, magnetic buttons, and a turntable (tonearm, equalizer, floating notes) that comes alive while the Spotify player is playing. All motion is disabled under `prefers-reduced-motion`.
 - Keyboard-friendly navigation, visible focus styles, and responsive phone/desktop layouts.
 
 ## GitHub data and fallbacks

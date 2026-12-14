@@ -18,6 +18,7 @@
 
 html { scroll-behavior: smooth; scroll-padding-top: 88px; background: var(--bg); }
 body {
+  overflow-x: clip;
   min-width: 320px;
   margin: 0;
   background: var(--bg);
@@ -105,7 +106,8 @@ a { color: inherit; }
 .hero-track { width: 100%; max-width: 390px; justify-self: end; }
 .hero-artwork { display: flex; align-items: center; justify-content: center; gap: 0; margin: 0 0 18px; }
 .hero-portrait { z-index: 1; display: block; width: 112px; height: 112px; flex: none; border: 4px solid var(--bg); border-radius: 50%; object-fit: cover; box-shadow: 0 8px 24px rgb(28 27 23 / 12%); }
-.vinyl-disc { display: grid; width: 128px; height: 128px; flex: none; place-items: center; margin-left: -20px; border: 1px solid #2a2927; border-radius: 50%; background: repeating-radial-gradient(circle, #252422 0 2px, #343330 2px 3px, #252422 3px 5px); box-shadow: 0 8px 24px rgb(28 27 23 / 14%); animation: vinyl-spin 8s linear infinite paused; }
+.turntable { position: relative; flex: none; margin-left: -20px; }
+.vinyl-disc { display: grid; width: 128px; height: 128px; flex: none; place-items: center; border: 1px solid #2a2927; border-radius: 50%; background: repeating-radial-gradient(circle, #252422 0 2px, #343330 2px 3px, #252422 3px 5px); box-shadow: 0 8px 24px rgb(28 27 23 / 14%); animation: vinyl-spin 8s linear infinite paused; }
 .vinyl-disc.is-playing { animation-play-state: running; }
 .vinyl-disc span { width: 42px; height: 42px; border: 1px solid rgb(255 255 255 / 25%); border-radius: 50%; background: var(--accent); box-shadow: inset 0 0 0 5px rgb(255 255 255 / 8%); }
 @keyframes vinyl-spin { to { transform: rotate(360deg); } }
@@ -245,6 +247,74 @@ html.motion-ready .reveal:not(.is-visible) { opacity: 0; transform: translateY(1
 .reveal { transition: opacity 520ms ease, transform 520ms ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
 
+/* ---------- Animations ---------- */
+.scroll-progress { position: fixed; z-index: 40; inset: 0 0 auto; height: 3px; background: var(--accent); transform: scaleX(var(--progress, 0)); transform-origin: 0 50%; pointer-events: none; }
+
+.hero { position: relative; isolation: isolate; }
+.hero-glow { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+.hero-glow span { position: absolute; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgb(184 63 49 / 13%), transparent 68%); filter: blur(6px); animation: glow-drift 18s ease-in-out infinite alternate; }
+.hero-glow span:nth-child(1) { top: 18%; left: -14%; opacity: .7; }
+.hero-glow span:nth-child(2) { top: 30%; right: 2%; width: 420px; height: 420px; background: radial-gradient(circle, rgb(232 170 120 / 16%), transparent 68%); animation-duration: 22s; animation-delay: -6s; }
+.hero-glow span:nth-child(3) { bottom: -10%; left: 38%; width: 260px; height: 260px; animation-duration: 26s; animation-delay: -12s; }
+@keyframes glow-drift { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(40px, -30px) scale(1.12); } 100% { transform: translate(-30px, 24px) scale(.94); } }
+
+.hero h1 .char { display: inline-block; transform-origin: 50% 90%; }
+html.motion-ready .hero h1 .char { opacity: 0; animation: char-in 760ms cubic-bezier(.2,.8,.2,1.2) forwards; animation-delay: calc(var(--i) * 70ms + 120ms); }
+html.motion-ready .hero h1 .char:hover { animation: char-in 760ms cubic-bezier(.2,.8,.2,1.2) forwards, char-wiggle 480ms ease; }
+@keyframes char-in { from { opacity: 0; transform: translateY(.45em) rotate(8deg); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes char-wiggle { 0%, 100% { transform: none; } 30% { transform: translateY(-.12em) rotate(-6deg); } 65% { transform: translateY(.03em) rotate(4deg); } }
+.hero h1 .title-period { display: inline-block; animation: dot-pulse 2.8s ease-in-out 1.4s infinite; }
+@keyframes dot-pulse { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(-.16em) scale(1.12); } 90% { transform: translateY(0) scale(.96); } }
+html.motion-ready .hero .eyebrow, html.motion-ready .hero-intro, html.motion-ready .hero-actions, html.motion-ready .hero-track { opacity: 0; animation: rise-in 700ms cubic-bezier(.2,.7,.2,1) forwards; }
+html.motion-ready .hero .eyebrow { animation-delay: 60ms; }
+html.motion-ready .hero-intro { animation-delay: 620ms; }
+html.motion-ready .hero-actions { animation-delay: 760ms; }
+html.motion-ready .hero-track { animation-delay: 420ms; }
+
+.word-cycle { position: relative; display: inline-block; color: var(--accent); font-weight: 600; white-space: nowrap; }
+.word-cycle::after { content: ""; position: absolute; top: .18em; right: -4px; width: 2px; height: 1em; background: currentColor; animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+
+.turntable .tonearm { position: absolute; top: -6px; right: -10px; width: 8px; height: 74px; border-radius: 4px; background: linear-gradient(#cfcac1, #9d978c); box-shadow: 0 3px 8px rgb(0 0 0 / 18%); transform-origin: 50% 6px; transform: rotate(-28deg); transition: transform 700ms cubic-bezier(.3,.7,.2,1.1); }
+.turntable .tonearm::before { content: ""; position: absolute; top: -4px; left: -5px; width: 18px; height: 18px; border-radius: 50%; background: #e7e3db; box-shadow: inset 0 0 0 4px #b8b2a7; }
+.turntable .tonearm::after { content: ""; position: absolute; bottom: -4px; left: -3px; width: 14px; height: 12px; border-radius: 3px; background: #6f6a62; }
+.hero-track.is-playing .tonearm { transform: rotate(6deg); }
+.hero-artwork { transition: transform 600ms cubic-bezier(.2,.7,.2,1); }
+.hero-track.is-playing .hero-portrait { animation: bob 1.6s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-4px) rotate(-2deg); } }
+.note-field { position: absolute; inset: 0; pointer-events: none; }
+.note-field span { position: absolute; left: 50%; top: 40%; color: var(--accent); font-size: 1.15rem; font-weight: 700; opacity: 0; animation: note-float 2.4s ease-out forwards; }
+@keyframes note-float { 0% { opacity: 0; transform: translate(0, 0) scale(.6) rotate(0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx, 30px), -110px) scale(1.15) rotate(var(--rot, 20deg)); } }
+
+.eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; margin-left: 6px; vertical-align: middle; }
+.eq i { display: block; width: 3px; height: 30%; border-radius: 1px; background: var(--accent); opacity: .35; transition: opacity var(--ease); }
+.hero-track.is-playing .eq i { opacity: 1; animation: eq 900ms ease-in-out infinite alternate; }
+.hero-track.is-playing .eq i:nth-child(2) { animation-duration: 640ms; }
+.hero-track.is-playing .eq i:nth-child(3) { animation-duration: 1100ms; }
+.hero-track.is-playing .eq i:nth-child(4) { animation-duration: 760ms; }
+@keyframes eq { from { height: 20%; } to { height: 100%; } }
+
+.marquee { overflow: hidden; margin-inline: calc(var(--gutter) * -1); padding-block: 16px; border-bottom: 1px solid var(--line); color: var(--muted); font-family: var(--display-font); font-size: clamp(1.1rem, 2.2vw, 1.5rem); white-space: nowrap; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: inline-flex; gap: 28px; padding-left: 28px; animation: marquee 32s linear infinite; }
+.marquee-track span:nth-child(even) { color: var(--accent); }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.project-card { position: relative; overflow: hidden; transform-style: preserve-3d; will-change: transform; }
+.project-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(184 63 49 / 9%), transparent 45%); opacity: 0; transition: opacity var(--ease); pointer-events: none; }
+.project-card:hover::before { opacity: 1; }
+.project-card.is-tilting { transition: border-color var(--ease), box-shadow var(--ease); }
+html.motion-ready .reveal-item { opacity: 0; transform: translateY(22px) scale(.98); }
+html.motion-ready .reveal-item.is-in { opacity: 1; transform: none; transition: opacity 600ms ease, transform 700ms cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 110ms); }
+.project-visit span, .player-link span, .text-link span { display: inline-block; transition: transform var(--ease); }
+.project-visit:hover span, .player-link:hover span, .text-link:hover span { transform: translate(3px, -3px); }
+.button-primary { position: relative; overflow: hidden; }
+.button-primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 28%) 50%, transparent 70%); transform: translateX(-120%); transition: transform 700ms ease; }
+.button-primary:hover::after { transform: translateX(120%); }
+.title-period { display: inline-block; }
+.section-heading h2 .title-period, .about-copy h2 { transition: color var(--ease); }
+.reveal.is-visible .section-heading h2 .title-period { animation: dot-pulse 2.8s ease-in-out .6s 2; }
+
 @media (max-width: 940px) {
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero { grid-template-columns: 1fr; min-height: auto; gap: 32px; align-items: start; }
@@ -291,4 +361,9 @@ html.motion-ready .reveal:not(.is-visible) { opacity: 0; transform: translateY(1
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal, html.motion-ready .reveal:not(.is-visible) { opacity: 1 !important; transform: none !important; }
   .vinyl-disc { animation: none; }
+  .hero-glow span, .marquee-track, .eq i, .title-period, .word-cycle::after { animation: none !important; }
+  .note-field, .scroll-progress { display: none; }
+  .reveal-item, html.motion-ready .reveal-item { opacity: 1 !important; transform: none !important; }
+  .hero h1 .char, html.motion-ready .hero h1 .char, html.motion-ready .hero .eyebrow, html.motion-ready .hero-intro, html.motion-ready .hero-actions, html.motion-ready .hero-track { opacity: 1 !important; animation: none !important; }
 }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
