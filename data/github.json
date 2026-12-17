@@ -8,6 +8,16 @@
   },
   "repos": [
     {
+      "name": "ascii-portfolio",
+      "html_url": "https://github.com/Shado-Maple/ascii-portfolio",
+      "description": "Personal portfolio featuring selected projects and a vinyl-style music player.",
+      "language": "CSS",
+      "default_branch": "main",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-12-17T07:17:13Z"
+    },
+    {
       "name": "Shado-Maple",
       "html_url": "https://github.com/Shado-Maple/Shado-Maple",
       "description": "Profile README for Adrian.",
@@ -16,16 +26,6 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "pushed_at": "2026-12-17T05:42:41Z"
-    },
-    {
-      "name": "ascii-portfolio",
-      "html_url": "https://github.com/Shado-Maple/ascii-portfolio",
-      "description": "Personal portfolio featuring selected projects and a vinyl-style music player.",
-      "language": "CSS",
-      "default_branch": "main",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "pushed_at": "2026-12-14T23:04:03Z"
     },
     {
       "name": "chiptune-studio",
@@ -48,5 +48,5 @@
       "pushed_at": "2026-12-06T02:58:08Z"
     }
   ],
-  "fetchedAt": 1797491832353
+  "fetchedAt": 1797518268572
 }
