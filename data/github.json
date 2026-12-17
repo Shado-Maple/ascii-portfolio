@@ -1,26 +1,36 @@
 {
   "user": {
     "login": "Shado-Maple",
-    "name": "Maple3",
-    "bio": "i mostly excel on bieng random (trust) ",
-    "public_repos": 3,
+    "name": "Adrian",
+    "bio": "I build browser-based music tools and creative web projects.",
+    "public_repos": 4,
     "followers": 0
   },
   "repos": [
     {
+      "name": "Shado-Maple",
+      "html_url": "https://github.com/Shado-Maple/Shado-Maple",
+      "description": "Profile README for Adrian.",
+      "language": null,
+      "default_branch": "main",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-12-17T05:42:41Z"
+    },
+    {
       "name": "ascii-portfolio",
       "html_url": "https://github.com/Shado-Maple/ascii-portfolio",
-      "description": "Animated personal portfolio with live GitHub project cards and a Clairo turntable player.",
+      "description": "Personal portfolio featuring selected projects and a vinyl-style music player.",
       "language": "CSS",
       "default_branch": "main",
       "stargazers_count": 0,
       "forks_count": 0,
-      "pushed_at": "2026-12-14T23:03:53Z"
+      "pushed_at": "2026-12-14T23:04:03Z"
     },
     {
       "name": "chiptune-studio",
       "html_url": "https://github.com/Shado-Maple/chiptune-studio",
-      "description": "shado-chip: an ASCII chiptune studio in the browser. Compose on a grid, share by link, export WAV.",
+      "description": "Browser-based chiptune studio for composing, sharing, and exporting 8-bit music.",
       "language": "JavaScript",
       "default_branch": "main",
       "stargazers_count": 0,
@@ -38,5 +48,5 @@
       "pushed_at": "2026-12-06T02:58:08Z"
     }
   ],
-  "fetchedAt": 1797289442218
+  "fetchedAt": 1797491832353
 }
