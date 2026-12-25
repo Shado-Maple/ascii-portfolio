@@ -3,10 +3,20 @@
     "login": "Shado-Maple",
     "name": "Adrian",
     "bio": "I build browser-based music tools and creative web projects.",
-    "public_repos": 4,
+    "public_repos": 5,
     "followers": 0
   },
   "repos": [
+    {
+      "name": "maple-ai-chat",
+      "html_url": "https://github.com/Shado-Maple/maple-ai-chat",
+      "description": null,
+      "language": "Java",
+      "default_branch": "main",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-12-25T07:08:32Z"
+    },
     {
       "name": "ascii-portfolio",
       "html_url": "https://github.com/Shado-Maple/ascii-portfolio",
@@ -15,7 +25,7 @@
       "default_branch": "main",
       "stargazers_count": 0,
       "forks_count": 0,
-      "pushed_at": "2026-12-17T07:17:13Z"
+      "pushed_at": "2026-12-17T14:37:49Z"
     },
     {
       "name": "Shado-Maple",
@@ -48,5 +58,5 @@
       "pushed_at": "2026-12-06T02:58:08Z"
     }
   ],
-  "fetchedAt": 1797518268572
+  "fetchedAt": 1798191086090
 }
