@@ -8,6 +8,16 @@
   },
   "repos": [
     {
+      "name": "ascii-portfolio",
+      "html_url": "https://github.com/Shado-Maple/ascii-portfolio",
+      "description": "Personal portfolio featuring selected projects and a vinyl-style music player.",
+      "language": "CSS",
+      "default_branch": "main",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-12-25T09:31:27Z"
+    },
+    {
       "name": "maple-ai-chat",
       "html_url": "https://github.com/Shado-Maple/maple-ai-chat",
       "description": null,
@@ -16,16 +26,6 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "pushed_at": "2026-12-25T07:08:32Z"
-    },
-    {
-      "name": "ascii-portfolio",
-      "html_url": "https://github.com/Shado-Maple/ascii-portfolio",
-      "description": "Personal portfolio featuring selected projects and a vinyl-style music player.",
-      "language": "CSS",
-      "default_branch": "main",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "pushed_at": "2026-12-17T14:37:49Z"
     },
     {
       "name": "Shado-Maple",
@@ -58,5 +58,5 @@
       "pushed_at": "2026-12-06T02:58:08Z"
     }
   ],
-  "fetchedAt": 1798191086090
+  "fetchedAt": 1798217499048
 }
