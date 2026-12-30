@@ -11,11 +11,11 @@
       "name": "ascii-portfolio",
       "html_url": "https://github.com/Shado-Maple/ascii-portfolio",
       "description": "Personal portfolio featuring selected projects and a vinyl-style music player.",
-      "language": "CSS",
+      "language": "JavaScript",
       "default_branch": "main",
       "stargazers_count": 0,
       "forks_count": 0,
-      "pushed_at": "2026-12-30T06:48:05Z"
+      "pushed_at": "2026-12-30T08:49:47Z"
     },
     {
       "name": "Shado-Maple",
@@ -58,5 +58,5 @@
       "pushed_at": "2026-12-06T02:58:08Z"
     }
   ],
-  "fetchedAt": 1798613302173
+  "fetchedAt": 1798620613216
 }
