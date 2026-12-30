@@ -11,7 +11,7 @@ function motion(on){
 }
 motion(!reduced.matches);reduced.addEventListener('change',()=>motion(!reduced.matches));
 el('#motion').onclick=()=>motion(!moving);
-const tracks=[['Amber Tram','Side A · Lo-fi'],['Bit by Bit','Side B · Chiptune']];
+const tracks=[['Sundown Drift','Side A · Slowed lo-fi'],['Bit by Bit','Side B · Chiptune']];
 let playing=false,track=0,source=null;
 function update(){
   el('.deck').classList.toggle('playing',playing);el('.deck').classList.toggle('second',!!track);
