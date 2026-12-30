@@ -2,7 +2,7 @@
   "user": {
     "login": "Shado-Maple",
     "name": "Adrian",
-    "bio": "I build browser-based music tools and creative web projects.",
+    "bio": "Creative developer building browser instruments, interactive websites, and Android apps.",
     "public_repos": 5,
     "followers": 0
   },
@@ -15,7 +15,17 @@
       "default_branch": "main",
       "stargazers_count": 0,
       "forks_count": 0,
-      "pushed_at": "2026-12-25T09:31:27Z"
+      "pushed_at": "2026-12-30T06:48:05Z"
+    },
+    {
+      "name": "Shado-Maple",
+      "html_url": "https://github.com/Shado-Maple/Shado-Maple",
+      "description": "Profile README for Adrian.",
+      "language": null,
+      "default_branch": "main",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "pushed_at": "2026-12-30T06:46:26Z"
     },
     {
       "name": "maple-ai-chat",
@@ -26,16 +36,6 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "pushed_at": "2026-12-25T07:08:32Z"
-    },
-    {
-      "name": "Shado-Maple",
-      "html_url": "https://github.com/Shado-Maple/Shado-Maple",
-      "description": "Profile README for Adrian.",
-      "language": null,
-      "default_branch": "main",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "pushed_at": "2026-12-17T05:42:41Z"
     },
     {
       "name": "chiptune-studio",
@@ -58,5 +58,5 @@
       "pushed_at": "2026-12-06T02:58:08Z"
     }
   ],
-  "fetchedAt": 1798217499048
+  "fetchedAt": 1798613302173
 }
